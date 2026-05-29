@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LensCraft | 摄影师作品集</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #0d0d0d;
+  color: #e0e0e0;
+  line-height: 1.6;
+}
+
+/* Nav */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  transition: background 0.3s;
+}
+
+nav.scrolled {
+  background: rgba(13,13,13,0.95);
+  backdrop-filter: blur(10px);
+}
+
+nav .logo {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #fff;
+}
+
+nav .links {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+}
+
+nav .links a {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+
+nav .links a:hover {
+  color: #fff;
+}
+
+/* Hero */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=1600&q=80') center/cover no-repeat;
+  position: relative;
+}
+
+.hero h1 {
+  font-size: 64px;
+  font-weight: 300;
+  letter-spacing: 8px;
+  color: #fff;
+  margin-bottom: 16px;
+}
+
+.hero p {
+  font-size: 18px;
+  color: #bbb;
+  letter-spacing: 4px;
+}
+
+.hero .scroll-hint {
+  position: absolute;
+  bottom: 40px;
+  color: #888;
+  font-size: 12px;
+  letter-spacing: 3px;
+  animation: fadeInOut 2s infinite;
+}
+
+@keyframes fadeInOut {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* Sections */
+section {
+  padding: 100px 60px;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-title h2 {
+  font-size: 32px;
+  font-weight: 300;
+  letter-spacing: 4px;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.section-title .line {
+  width: 40px;
+  height: 2px;
+  background: #888;
+  margin: 0 auto;
+}
+
+/* Gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.gallery .item {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  cursor: pointer;
+}
+
+.gallery .item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.gallery .item:hover img {
+  transform: scale(1.05);
+}
+
+.gallery .item .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.gallery .item:hover .overlay {
+  opacity: 1;
+}
+
+.gallery .item .overlay span {
+  color: #fff;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+/* About */
+.about-content {
+  max-width: 700px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.about-content img {
+  width: 100%;
+  border-radius: 4px;
+  filter: grayscale(30%);
+}
+
+.about-content .text h3 {
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+.about-content .text p {
+  color: #999;
+  font-size: 14px;
+  line-height: 2;
+  margin-bottom: 16px;
+}
+
+/* Services */
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.service-card {
+  text-align: center;
+  padding: 40px 30px;
+  border: 1px solid #222;
+  border-radius: 4px;
+  transition: border-color 0.3s;
+}
+
+.service-card:hover {
+  border-color: #555;
+}
+
+.service-card .icon {
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+.service-card h3 {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.service-card p {
+  font-size: 13px;
+  color: #888;
+  line-height: 1.8;
+}
+
+/* Contact */
+.contact-form {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 4px;
+  color: #e0e0e0;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #666;
+}
+
+.contact-form textarea {
+  height: 140px;
+  resize: vertical;
+}
+
+.contact-form button {
+  width: 100%;
+  padding: 14px;
+  background: #fff;
+  color: #0d0d0d;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+.contact-form button:hover {
+  opacity: 0.85;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 40px 60px;
+  border-top: 1px solid #1a1a1a;
+  color: #666;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.95);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.lightbox.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.lightbox img {
+  max-width: 85vw;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 2px;
+}
+
+.lightbox .close {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 32px;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.lightbox .close:hover { opacity: 1; }
+
+.lightbox .prev, .lightbox .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 40px;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+  padding: 20px;
+}
+
+.lightbox .prev:hover, .lightbox .next:hover { opacity: 1; }
+.lightbox .prev { left: 20px; }
+.lightbox .next { right: 20px; }
+
+/* Gallery filter */
+.gallery-filters {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.gallery-filters button {
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 13px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  padding: 4px 0;
+  border-bottom: 1px solid transparent;
+  transition: all 0.3s;
+}
+
+.gallery-filters button.active,
+.gallery-filters button:hover {
+  color: #fff;
+  border-bottom-color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  nav {
+    padding: 16px 24px;
+  }
+
+  nav .links {
+    gap: 20px;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+    letter-spacing: 4px;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  section {
+    padding: 60px 24px;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .services {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-filters {
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="logo">LENSCRAFT</div>
+  <ul class="links">
+    <li><a href="#home">首页</a></li>
+    <li><a href="#gallery">作品</a></li>
+    <li><a href="#about">关于</a></li>
+    <li><a href="#services">服务</a></li>
+    <li><a href="#contact">联系</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <h1>捕 捉 光 影</h1>
+  <p>MOMENTS FROZEN IN TIME</p>
+  <span class="scroll-hint">▼ 向下滚动</span>
+</section>
+
+<!-- Gallery -->
+<section id="gallery">
+  <div class="section-title">
+    <h2>作品集</h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="gallery-filters">
+    <button class="active" data-cat="all">全部</button>
+    <button data-cat="wedding">婚礼</button>
+    <button data-cat="portrait">人像</button>
+    <button data-cat="landscape">风光</button>
+    <button data-cat="street">街拍</button>
+  </div>
+
+  <div class="gallery" id="galleryGrid"></div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="section-title">
+    <h2>关于我</h2>
+    <div class="line"></div>
+  </div>
+  <div class="about-content">
+    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" alt="摄影师">
+    <div class="text">
+      <h3>张 铭</h3>
+      <p>十年摄影经验，专注于婚礼与人像摄影。曾在超过 300 场婚礼中捕捉最动人的瞬间。我的风格融合纪实与艺术，追求真实情感与光影美学的平衡。</p>
+      <p>作品曾发表于《VOGUE》《ELLE》《时尚芭莎》等杂志。2023 年获得 IPA 国际摄影奖人像类金奖。</p>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services">
+  <div class="section-title">
+    <h2>服务项目</h2>
+    <div class="line"></div>
+  </div>
+  <div class="services">
+    <div class="service-card">
+      <div class="icon">💍</div>
+      <h3>婚礼跟拍</h3>
+      <p>全程记录婚礼当天每一个珍贵瞬间，从晨妆到晚宴，不遗漏任何细节。</p>
+    </div>
+    <div class="service-card">
+      <div class="icon">📷</div>
+      <h3>人像写真</h3>
+      <p>个人写真、情侣照、家庭照，根据你的风格量身定制专属拍摄方案。</p>
+    </div>
+    <div class="service-card">
+      <div class="icon">🏢</div>
+      <h3>商业摄影</h3>
+      <p>产品摄影、企业形象照、活动记录，用专业影像提升品牌视觉力。</p>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="section-title">
+    <h2>联系我</h2>
+    <div class="line"></div>
+  </div>
+  <form class="contact-form" id="contactForm">
+    <input type="text" placeholder="姓名" required>
+    <input type="email" placeholder="邮箱" required>
+    <input type="text" placeholder="主题">
+    <textarea placeholder="留言内容..." required></textarea>
+    <button type="submit">发 送 消 息</button>
+  </form>
+</section>
+
+<footer>
+  <p>© 2024 LENSCRAFT. ALL RIGHTS RESERVED.</p>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="close">&times;</button>
+  <button class="prev">&lsaquo;</button>
+  <button class="next">&rsaquo;</button>
+  <img src="" alt="" id="lightboxImg">
+</div>
+
+<script>
+// Gallery data
+const photos = [
+  { src: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=80', cat: 'wedding', title: '婚礼 · 誓约' },
+  { src: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&q=80', cat: 'wedding', title: '婚礼 · 细节' },
+  { src: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=800&q=80', cat: 'wedding', title: '婚礼 · 花束' },
+  { src: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80', cat: 'portrait', title: '人像 · 自然光' },
+  { src: 'https://images.unsplash.com/photo-1531746020798-e6953c6e7090?w=800&q=80', cat: 'portrait', title: '人像 · 影棚' },
+  { src: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&q=80', cat: 'portrait', title: '人像 · 情绪' },
+  { src: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80', cat: 'landscape', title: '风光 · 山脉' },
+  { src: 'https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=800&q=80', cat: 'landscape', title: '风光 · 原野' },
+  { src: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800&q=80', cat: 'landscape', title: '风光 · 湖泊' },
+  { src: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800&q=80', cat: 'landscape', title: '风光 · 海岸' },
+  { src: 'https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=800&q=80', cat: 'street', title: '街拍 · 城市' },
+  { src: 'https://images.unsplash.com/photo-1523731407965-2430cd12f5e4?w=800&q=80', cat: 'street', title: '街拍 · 雨夜' },
+];
+
+let currentCat = 'all';
+let lightboxIndex = 0;
+let filteredPhotos = [...photos];
+
+// Render gallery
+function renderGallery() {
+  const grid = document.getElementById('galleryGrid');
+  filteredPhotos = currentCat === 'all' ? [...photos] : photos.filter(p => p.cat === currentCat);
+
+  grid.innerHTML = filteredPhotos.map((p, i) => `
+    <div class="item" data-index="${i}">
+      <img src="${p.src}" alt="${p.title}" loading="lazy">
+      <div class="overlay"><span>${p.title}</span></div>
+    </div>
+  `).join('');
+}
+
+// Lightbox
+let lb = document.getElementById('lightbox');
+let lbImg = document.getElementById('lightboxImg');
+
+function openLightbox(index) {
+  lightboxIndex = index;
+  lbImg.src = filteredPhotos[index].src;
+  lb.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  lb.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.querySelector('.lightbox .close').addEventListener('click', closeLightbox);
+lb.addEventListener('click', e => {
+  if (e.target === lb) closeLightbox();
+});
+
+document.querySelector('.lightbox .next').addEventListener('click', () => {
+  lightboxIndex = (lightboxIndex + 1) % filteredPhotos.length;
+  lbImg.src = filteredPhotos[lightboxIndex].src;
+});
+
+document.querySelector('.lightbox .prev').addEventListener('click', () => {
+  lightboxIndex = (lightboxIndex - 1 + filteredPhotos.length) % filteredPhotos.length;
+  lbImg.src = filteredPhotos[lightboxIndex].src;
+});
+
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('active')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowRight') document.querySelector('.lightbox .next').click();
+  if (e.key === 'ArrowLeft') document.querySelector('.lightbox .prev').click();
+});
+
+// Gallery click
+document.getElementById('galleryGrid').addEventListener('click', e => {
+  const item = e.target.closest('.item');
+  if (item) openLightbox(Number(item.dataset.index));
+});
+
+// Filter buttons
+document.querySelectorAll('.gallery-filters button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.gallery-filters button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentCat = btn.dataset.cat;
+    renderGallery();
+  });
+});
+
+// Nav scroll effect
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Contact form
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  alert('感谢您的留言，我会尽快回复！');
+  e.target.reset();
+});
+
+// Init
+renderGallery();
+</script>
+
+</body>
+</html>
